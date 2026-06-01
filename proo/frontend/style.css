@@ -1,0 +1,547 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #f5f0e8 0%, #e8e0d5 100%);
+    min-height: 100vh;
+    padding: 40px 20px;
+    color: #2c2c2c;
+}
+
+.portfolio-container {
+    max-width: 900px;
+    margin: 0 auto;
+    position: relative;
+}
+
+/* Decorative Leaf Elements */
+.deco-leaf-1,
+.deco-leaf-2 {
+    position: fixed;
+    width: 200px;
+    height: 200px;
+    opacity: 0.1;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.deco-leaf-1 {
+    top: 50px;
+    left: -50px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 10 Q30 30 20 50 Q10 70 30 90 Q50 95 70 90 Q90 70 80 50 Q70 30 50 10' fill='%235a7d5a'/%3E%3C/svg%3E") no-repeat;
+    background-size: contain;
+}
+
+.deco-leaf-2 {
+    bottom: 50px;
+    right: -50px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 10 Q30 30 20 50 Q10 70 30 90 Q50 95 70 90 Q90 70 80 50 Q70 30 50 10' fill='%235a7d5a'/%3E%3C/svg%3E") no-repeat;
+    background-size: contain;
+    transform: rotate(180deg);
+}
+
+.main-content {
+    background: #faf8f3;
+    border-radius: 20px;
+    padding: 60px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+    position: relative;
+    z-index: 1;
+}
+
+/* Header Section */
+.header-section {
+    display: flex;
+    align-items: flex-start;
+    gap: 40px;
+    margin-bottom: 50px;
+    padding-bottom: 40px;
+    border-bottom: 2px solid #e8e0d5;
+}
+
+.photo-section {
+    flex-shrink: 0;
+}
+
+.profile-photo {
+    width: 250px;   /* Increased from 200px */
+    height: 250px;  /* Increased from 200px */
+    border-radius: 50%;
+    object-fit: cover;
+    border: 5px solid #fff;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+}
+
+
+.name-section {
+    flex: 1;
+}
+
+.main-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #1a1a1a;
+    margin-bottom: 15px;
+    letter-spacing: 2px;
+}
+
+.subtitle {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: #555;
+    margin-bottom: 15px;
+    letter-spacing: 3px;
+}
+
+.about-text {
+    font-size: 0.95rem;
+    line-height: 1.8;
+    color: #666;
+    max-width: 500px;
+}
+
+/* Profile Section */
+.profile-section {
+    margin-bottom: 40px;
+}
+
+.profile-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.8rem;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 50px;
+    color: #1a1a1a;
+    letter-spacing: 5px;
+}
+
+.info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    margin-bottom: 50px;
+}
+
+.info-column {
+    flex: 1;
+}
+
+.section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: #1a1a1a;
+    margin-bottom: 25px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #d4c8b8;
+    letter-spacing: 2px;
+}
+
+.info-item {
+    margin-bottom: 25px;
+}
+
+.info-item h4 {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #2c2c2c;
+    margin-bottom: 5px;
+}
+
+.institution,
+.company {
+    font-size: 0.9rem;
+    color: #666;
+    font-weight: 500;
+    margin-bottom: 5px;
+}
+
+.year {
+    font-size: 0.85rem;
+    color: #888;
+    font-style: italic;
+}
+
+.description {
+    font-size: 0.85rem;
+    color: #777;
+    line-height: 1.6;
+    margin-top: 5px;
+}
+
+/* Skills Section */
+.skill-item {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 18px;
+    background: #f0ebe3;
+    border-radius: 8px;
+    transition: transform 0.2s, background 0.2s;
+}
+
+.skill-item:hover {
+    transform: translateY(-2px);
+    background: #e8e0d5;
+}
+
+.skill-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.skill-name {
+    font-weight: 600;
+    color: #333;
+}
+
+.skill-bar {
+    width: 100%;
+    height: 6px;
+    background: #d4c8b8;
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+.skill-progress {
+    height: 100%;
+    background: linear-gradient(90deg, #5a7d5a, #7a9d7a);
+    border-radius: 3px;
+    transition: width 0.5s ease;
+}
+
+.skill-level {
+    font-size: 0.8rem;
+    color: #666;
+    font-weight: 500;
+    text-align: right;
+}
+/* Contact Footer */
+.contact-footer {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    padding-top: 30px;
+    border-top: 1px solid #e8e0d5;
+    flex-wrap: wrap;
+}
+
+.contact-item {
+    display: flex;
+    gap: 8px;
+    font-size: 0.85rem;
+    color: #666;
+}
+
+.contact-label {
+    font-weight: 500;
+}
+
+.contact-value {
+    color: #444;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .main-content {
+        padding: 40px 30px;
+    }
+
+    .header-section {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    .profile-photo {
+        width: 150px;
+        height: 150px;
+    }
+
+    .main-name {
+        font-size: 1.8rem;
+    }
+
+    .profile-title {
+        font-size: 2rem;
+    }
+
+    .info-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    .skills-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .contact-footer {
+        flex-direction: column;
+        align-items: center;
+        gap: 15px;
+    }
+}
+
+@media (max-width: 480px) {
+    .skills-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .main-name {
+        font-size: 1.5rem;
+    }
+
+    .profile-title {
+        font-size: 1.6rem;
+    }
+}
+/* Animated Gradient Background */
+body {
+    background: linear-gradient(-45deg, #f5f0e8, #e8e0d5, #d4c8b8, #e8e0d5);
+    background-size: 400% 400%;
+    animation: gradientShift 15s ease infinite;
+}
+
+@keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Floating Decorative Circles */
+.deco-circle-1,
+.deco-circle-2,
+.deco-circle-3 {
+    position: fixed;
+    border-radius: 50%;
+    opacity: 0.15;
+    pointer-events: none;
+    z-index: 0;
+    animation: float 20s infinite ease-in-out;
+}
+
+.deco-circle-1 {
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, #5a7d5a, transparent);
+    top: 10%;
+    left: -100px;
+    animation-delay: 0s;
+}
+
+.deco-circle-2 {
+    width: 200px;
+    height: 200px;
+    background: radial-gradient(circle, #8b7355, transparent);
+    bottom: 20%;
+    right: -50px;
+    animation-delay: 5s;
+}
+
+.deco-circle-3 {
+    width: 150px;
+    height: 150px;
+    background: radial-gradient(circle, #a67c52, transparent);
+    top: 60%;
+    left: 10%;
+    animation-delay: 10s;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    33% { transform: translateY(-30px) rotate(120deg); }
+    66% { transform: translateY(30px) rotate(240deg); }
+}
+/* Glassmorphism Effect on Main Content */
+.main-content {
+    background: rgba(250, 248, 243, 0.85);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1),
+                0 0 0 1px rgba(255, 255, 255, 0.1) inset;
+}
+
+/* Animated Section Borders */
+.section-title {
+    position: relative;
+    display: inline-block;
+}
+
+.section-title::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #5a7d5a, #8b7355);
+    transition: width 0.5s ease;
+    border-radius: 2px;
+}
+
+.section-title:hover::after {
+    width: 100%;
+}
+
+/* Skill Cards with Hover Glow */
+.skill-item {
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.skill-item::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+    transition: left 0.5s;
+}
+
+.skill-item:hover::before {
+    left: 100%;
+}
+
+.skill-item:hover {
+    transform: translateY(-5px) scale(1.02);
+    box-shadow: 0 10px 30px rgba(90, 125, 90, 0.2);
+}
+
+/* Profile Photo Frame Decoration */
+.profile-photo {
+    position: relative;
+    border: 6px solid #fff;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15),
+                0 0 0 3px #f0ebe3,
+                0 0 0 6px #5a7d5a;
+    transition: all 0.3s ease;
+}
+
+.profile-photo:hover {
+    transform: scale(1.05) rotate(2deg);
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.2),
+                0 0 0 3px #f0ebe3,
+                0 0 0 6px #8b7355;
+}
+/* Animated Name Text */
+.main-name {
+    background: linear-gradient(135deg, #1a1a1a 0%, #5a7d5a 50%, #8b7355 100%);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: textShine 5s linear infinite;
+}
+
+@keyframes textShine {
+    0% { background-position: 0% center; }
+    100% { background-position: 200% center; }
+}
+
+/* Subtitle with Icon */
+.subtitle::before {
+    content: '✦ ';
+    color: #5a7d5a;
+}
+
+.subtitle::after {
+    content: ' ✦';
+    color: #5a7d5a;
+}
+
+/* Contact Items with Hover Effect */
+.contact-item {
+    padding: 8px 20px;
+    border-radius: 25px;
+    background: rgba(240, 235, 227, 0.5);
+    transition: all 0.3s ease;
+}
+
+.contact-item:hover {
+    background: rgba(90, 125, 90, 0.15);
+    transform: translateY(-2px);
+}
+
+.contact-value a {
+    position: relative;
+}
+
+.contact-value a::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: #5a7d5a;
+    transition: width 0.3s ease;
+}
+
+.contact-value a:hover::after {
+    width: 100%;
+}
+/* Decorative Divider Lines */
+.header-section {
+    position: relative;
+}
+
+.header-section::after {
+    content: '❧';
+    display: block;
+    text-align: center;
+    font-size: 2rem;
+    color: #5a7d5a;
+    margin-top: 20px;
+    opacity: 0.5;
+}
+
+/* Profile Title with Corner Decorations */
+.profile-title {
+    position: relative;
+    padding: 20px;
+}
+
+.profile-title::before,
+.profile-title::after {
+    content: '';
+    position: absolute;
+    width: 60px;
+    height: 60px;
+    border: 3px solid #5a7d5a;
+    opacity: 0.3;
+}
+
+.profile-title::before {
+    top: 10px;
+    left: 10px;
+    border-right: none;
+    border-bottom: none;
+}
+
+.profile-title::after {
+    bottom: 10px;
+    right: 10px;
+    border-left: none;
+    border-top: none;
+}
+
+/* Info Items with Left Border Accent */
+.info-item {
+    padding-left: 20px;
+    border-left: 4px solid transparent;
+    transition: border-color 0.3s ease;
+}
+
+.info-item:hover {
+    border-left-color: #5a7d5a;
+}

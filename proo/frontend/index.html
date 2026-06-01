@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WALTER TIMILAY BANANGA | Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="deco-circle-1"></div>
+<div class="deco-circle-2"></div>
+<div class="deco-circle-3"></div>
+    <div class="portfolio-container">
+        <!-- Decorative Background Elements -->
+        <div class="deco-leaf-1"></div>
+        <div class="deco-leaf-2"></div>
+
+        <div class="main-content">
+            <!-- Header Section -->
+            <header class="header-section">
+                <div class="photo-section">
+                    <img src="asset/profile.jpg" alt="Profile photo" class="profile-photo">
+                </div>
+                <div class="name-section">
+                    <h1 class="main-name">WALTER TIMILAY BANANGA</h1>
+                    <h2 class="subtitle">ABOUT ME</h2>
+                    <p class="about-text">
+                        I'm a Data Scientist focused on building practical, user-centered solutions.
+                        Passionate about transforming complex data into actionable insights and
+                        creating impactful machine learning models.
+                    </p>
+                </div>
+            </header>
+
+            <!-- Main Profile Section -->
+            <section class="profile-section">
+                <h2 class="profile-title">MY PROFILE</h2>
+
+                <div class="info-grid">
+                    <!-- Education Column -->
+                    <div class="info-column">
+                        <h3 class="section-title">EDUCATION</h3>
+                        <div class="info-item">
+                            <h4>BACHELOR DEGREE IN DATA SCIENCE</h4>
+                            <p class="institution">TAKWIMU UNIVERSITY</p>
+                            <p class="year">2017 - 2020</p>
+                        </div>
+                        <div class="info-item">
+                            <h4>BACHELOR DEGREE IN INFORMATION AND COMMUNICATION TECHNOLOGY</h4>
+                            <p class="institution"> ARTHI University</p>
+                            <p class="year">2015 - 2017</p>
+                        </div>
+                    </div>
+
+                    <!-- Work Experience Column -->
+                    <div class="info-column">
+                        <h3 class="section-title">WORK EXPERIENCE</h3>
+                        <div class="info-item">
+                            <h4>COMPANY IT</h4>
+                            <p class="company">YORO COMPANY | 2023 - Present</p>
+                            <p class="description">I worked very hard in creating website and web applications.</p>
+                        </div>
+                        <div class="info-item">
+                            <h4>DATA ANALYST</h4>
+                            <p class="company">SIMBA CEMENT COMPANY| 2021 - 2022</p>
+                            <p class="description">Delt with analyzing large sells data.</p>
+                        </div>
+                    </div>
+                </div>
+<section id="projects" class="projects-section">
+    <h2 class="section-title">FEATURED PROJECTS</h2>
+    <div class="projects-grid">
+        <div class="project-card">
+            <div class="project-image">📊</div>
+            <h3>Customer Churn Prediction</h3>
+            <p>Built ML model achieving 94% accuracy using Random Forest</p>
+            <div class="project-tags">
+                <span>Python</span><span>Scikit-learn</span><span>Pandas</span>
+            </div>
+
+        
+
+                <!-- Skills Section -->
+               <div class="skills-section">
+    <h3 class="section-title">SKILLS</h3>
+    <div class="skills-grid">
+        <div class="skill-item">
+            <span class="skill-icon">📊</span>
+            <span class="skill-name">Data Analysis</span>
+            <span class="skill-note">Cleaning, exploring & interpreting data</span>
+        </div>
+        <div class="skill-item">
+            <span class="skill-icon">🤖</span>
+            <span class="skill-name">Machine Learning</span>
+            <span class="skill-note">Predictive models & algorithms</span>
+        </div>
+        <div class="skill-item">
+            <span class="skill-icon">🐍</span>
+            <span class="skill-name">Python</span>
+            <span class="skill-note">Pandas, NumPy, Scikit-learn</span>
+        </div>
+        <div class="skill-item">
+            <span class="skill-icon">📈</span>
+            <span class="skill-name">Data Visualization</span>
+            <span class="skill-note">Matplotlib, Seaborn, Power BI</span>
+        </div>
+        <div class="skill-item">
+            <span class="skill-icon">🗄️</span>
+            <span class="skill-name">SQL</span>
+            <span class="skill-note">Database queries & management</span>
+        </div>
+        <div class="skill-item">
+            <span class="skill-icon">🧮</span>
+            <span class="skill-name">Statistics</span>
+            <span class="skill-note">Hypothesis testing & analysis</span>
+        </div>
+    </div>
+</div>
+
+            <!-- Contact Section -->
+            <footer class="contact-footer">
+                <div class="contact-item">
+                    <span class="contact-label">📱 Phone:</span>
+                    <span class="contact-value">+255 629 080 914</span>
+                </div>
+                <div class="contact-item">
+    <span class="contact-label">📸 Instagram:</span>
+    <a href="https://www.instagram.com/iam_b.a.n.a.n.g.a/" target="_blank" class="contact-value">
+        @iam_b.a.n.a.n.g.a
+    </a>
+</div>
+                <div class="contact-item">
+                    <span class="contact-label">📧 Email:</span>
+                    <span class="contact-value">waltertimilay@gmail.com</span>
+
+                <div class="contact-item">
+    <span class="contact-label">🔗 LinkedIn:</span>
+    <a href="https://www.linkedin.com/in/walterbananga" target="_blank" class="contact-value">
+        linkedin.com/in/walterbananga
+    </a>
+</div>
+
+            </footer>
+        </div>
+    </div>
+<script>
+    // Fade-in animation on scroll
+    const observerOptions = {
+        threshold: 0.1,
+        rootMargin: "0px 0px -50px 0px"
+    };
+
+    const observer = new IntersectionObserver(function(entries) {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.style.opacity = "1";
+                entry.target.style.transform = "translateY(0)";
+            }
+        });
+    }, observerOptions);
+
+    // Observe all sections and cards
+    document.querySelectorAll('.info-item, .skill-item, .section-title').forEach((el) => {
+        el.style.opacity = "0";
+        el.style.transform = "translateY(20px)";
+        el.style.transition = "all 0.6s ease";
+        observer.observe(el);
+    });
+</script>
+
+</body>
+</html>
