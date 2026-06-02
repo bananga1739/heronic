@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        .login-container {
+            max-width: 400px; margin: 100px auto; padding: 2rem;
+            background: #16181d; border-radius: 8px; border: 1px solid #2d3748;
+        }
+        .login-container h2 { text-align: center; margin-bottom: 2rem; color: #ffd700; }
+        .form-group { margin-bottom: 1.5rem; }
+        .form-group label { display: block; margin-bottom: 0.5rem; color: #94a3b8; }
+        .form-group input {
+            width: 100%; padding: 0.8rem; background: #0f1014;
+            border: 1px solid #2d3748; color: #e2e8f0; border-radius: 6px;
+        }
+        .btn-full { width: 100%; margin-top: 1rem; }
+        .flash { padding: 1rem; margin-bottom: 1rem; border-radius: 6px; text-align: center; }
+        .flash.error { background: #3a1e1e; color: #f44336; }
+        .flash.success { background: #1e3a2f; color: #4caf50; }
+    </style>
+</head>
+<body style="background: #0f1014; color: #e2e8f0;">
+    <div class="login-container">
+        <h2>Admin Login</h2>
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="flash {{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+        <form method="POST">
+            <div class="form-group">
+                <label>Username</label>
+                <input type="text" name="username" required>
+            </div>
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" name="password" required>
+            </div>
+            <button type="submit" class="btn-primary btn-full">Login</button>
+        </form>
+        <p style="text-align: center; margin-top: 1rem;"><a href="/" style="color: #ffd700;">← Back to Portfolio</a></p>
+    </div>
+</body>
+</html>

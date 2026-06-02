@@ -1,0 +1,129 @@
+{% extends "base.html" %}
+{% block title %}Walter Timilay Bananga | Data Scientist{% endblock %}
+{% block content %}
+<section id="home" class="hero">
+    <div class="hero-content">
+        <span class="tag">Available for Projects</span>
+        <h1>I'm <span class="highlight">Walter Timilay Bananga</span></h1>
+        <p class="subtitle">Data Scientist | Machine Learning Engineer | Analytics Expert</p>
+        <div class="hero-btns">
+            <a href="#contact" class="btn-primary">Request a Meeting</a>
+            <a href="#experience" class="btn-secondary">View Experience</a>
+        </div>
+    </div>
+</section>
+
+<section id="about" class="section">
+    <h2>About Me</h2>
+    <p class="lead">I transform raw data into strategic insights. With expertise in predictive modeling, statistical analysis, and full-stack data pipelines, I help businesses make data-driven decisions that scale.</p>
+</section>
+
+<section id="skills" class="section dark-bg">
+    <h2>Technical Skills</h2>
+    <div class="skills-grid">
+        <div class="skill-card"><i class="fab fa-python"></i><span>Python</span></div>
+        <div class="skill-card"><i class="fas fa-brain"></i><span>Machine Learning</span></div>
+        <div class="skill-card"><i class="fas fa-chart-line"></i><span>Data Visualization</span></div>
+        <div class="skill-card"><i class="fas fa-database"></i><span>SQL / NoSQL</span></div>
+        <div class="skill-card"><i class="fas fa-project-diagram"></i><span>Deep Learning</span></div>
+        <div class="skill-card"><i class="fas fa-code"></i><span>Pandas / NumPy</span></div>
+        <div class="skill-card"><i class="fas fa-cloud"></i><span>Cloud & MLOps</span></div>
+        <div class="skill-card"><i class="fas fa-flask"></i><span>Scikit-learn / TensorFlow</span></div>
+    </div>
+</section>
+
+<section id="experience" class="section">
+    <h2>Work Experience</h2>
+    <div class="timeline">
+        <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+                <h3>Data Analyst</h3>
+                <span class="company">Company IT</span>
+                <span class="date">2023 - Present</span>
+                <p>Analyzing complex datasets, building predictive models, and creating dashboards to drive business intelligence and strategic decision-making.</p>
+            </div>
+        </div>
+        <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+                <h3>Junior Data Scientist</h3>
+                <span class="company">Company IT</span>
+                <span class="date">2020 - 2023</span>
+                <p>Developed machine learning models for customer segmentation, automated reporting pipelines, and performed statistical analysis for key stakeholders.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="contact" class="section dark-bg">
+    <h2>Book a Session</h2>
+    <p class="lead">Interested in collaborating? Fill out the form below to request a consultation, project discussion, or mentoring session.</p>
+
+    <form action="{{ url_for('request_meeting') }}" method="POST" ...>
+        <div class="form-row">
+            <input type="text" name="name" placeholder="Full Name *" required>
+            <input type="email" name="email" placeholder="Email Address *" required>
+        </div>
+        <div class="form-row">
+            <select name="service" required>
+                <option value="" disabled selected>Select Service Type *</option>
+                <option value="Consultation">Data Strategy Consultation</option>
+                <option value="Project">ML / Analytics Project</option>
+                <option value="Mentoring">1-on-1 Mentoring Session</option>
+                <option value="Other">Other</option>
+            </select>
+            <input type="date" name="date" placeholder="Preferred Date">
+        </div>
+        <textarea name="message" rows="4" placeholder="Briefly describe your project or goals..."></textarea>
+        <button type="submit" class="btn-primary">Send Request</button>
+    </form>
+</section>
+{% endblock %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login | Walter's Portfolio</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        .login-container {
+            max-width: 400px; margin: 100px auto; padding: 2rem;
+            background: var(--bg-light); border-radius: 8px; border: 1px solid var(--border);
+        }
+        .login-container h2 { text-align: center; margin-bottom: 2rem; }
+        .form-group { margin-bottom: 1.5rem; }
+        .form-group label { display: block; margin-bottom: 0.5rem; color: var(--text-muted); }
+        .form-group input {
+            width: 100%; padding: 0.8rem; background: var(--bg);
+            border: 1px solid var(--border); color: var(--text); border-radius: 6px;
+        }
+        .btn-full { width: 100%; margin-top: 1rem; }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <h2>Admin Login</h2>
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="flash {{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+        <form method="POST">
+            <div class="form-group">
+                <label>Username</label>
+                <input type="text" name="username" required>
+            </div>
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" name="password" required>
+            </div>
+            <button type="submit" class="btn-primary btn-full">Login</button>
+        </form>
+        <p style="text-align: center; margin-top: 1rem;"><a href="/">← Back to Portfolio</a></p>
+    </div>
+</body>
+</html>
